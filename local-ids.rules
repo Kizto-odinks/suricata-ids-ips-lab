@@ -1,0 +1,8 @@
+# Transcribed from Figure 7 in the CSC 116 lab report. Passive IDS version.
+# This and local-ips.rules are alternative versions of the same three signatures.
+
+alert icmp any any -> any any (msg:"LAB ICMP echo detected"; itype:8; sid:1000001; rev:1;)
+
+alert http any any -> any 80 (msg:"LAB SQLi test string"; flow:established,to_server; http.uri; content:"' OR '1'='1"; nocase; sid:1000002; rev:1;)
+
+alert tcp any any -> any any (msg:"LAB SYN Scan Detected"; flags:S; detection_filter:track by_src, count 20, seconds 5; sid:1000003; rev:1;)

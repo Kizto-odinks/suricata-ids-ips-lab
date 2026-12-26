@@ -32,6 +32,20 @@ The control request mattered because I had already seen an unrelated timeout dur
 
 ![Suricata logs a drop for signature 1000002 on TCP port 80](screenshots/07-drop.png)
 
+## Compare the rule files
+
+[Passive IDS rules](local-ids.rules) · [Inline IPS rules](local-ips.rules)
+
+I transcribed these two versions of `local.rules` from [Figure 7](screenshots/01-ids-rules.png) and [Figure 20](screenshots/04-ips-rules.png) in my report. They share the same signature IDs and represent separate tests. The [validation capture](screenshots/05-validation.png) documents the original lab configuration. The transcriptions have not been rerun in Suricata.
+
+| Signature | What it looks for | Passive | Inline |
+| --- | --- | --- | --- |
+| 1000001 | ICMP echo request, type 8 | Alert | Alert |
+| 1000002 | A specific test string in the normalized HTTP URI on TCP 80 | Alert | Drop |
+| 1000003 | SYN packets from one source, with a threshold of 20 in 5 seconds | Alert | Alert |
+
+Only the HTTP action changed. The SYN rule counts packets from a source, so a burst of connections to a single port can also trigger it. An alert alone cannot establish how many distinct ports were contacted.
+
 ## What I learned
 
 - A firewall can prevent traffic from reaching the inspection point. I verified basic reachability before evaluating alerts.
