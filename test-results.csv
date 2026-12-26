@@ -1,0 +1,7 @@
+stage,traffic,signature_id,client_observation,inspection_observation,report_figures
+Baseline,Ordinary HTTP,,HTTP 302,Reachability restored,13
+Passive IDS,Two ICMP echo requests,1000001,Two replies,Two alerts,14-15
+Passive IDS,HTTP test string,1000002,HTTP 302,Alert,16-17
+Passive IDS,Controlled SYN traffic,1000003,One open port and 99 filtered,Repeated alerts,18-19
+Inline IPS,HTTP test string,1000002,Timeout after 5003 ms and zero bytes received,Drop,22-23
+Inline IPS,Ordinary HTTP,,HTTP 302,Normal request reached server,24
