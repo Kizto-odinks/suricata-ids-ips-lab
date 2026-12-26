@@ -6,7 +6,7 @@ I configured three custom Suricata signatures on an Ubuntu gateway. I wanted to 
 
 **Result:** In passive mode the matching request reached the server and returned HTTP 302. In inline mode the same request timed out, Suricata logged a drop and an ordinary request still returned HTTP 302.
 
-[Review the evidence](evidence.md) · [Compare the test results](test-results.csv)
+[See the screenshots](evidence.md#screenshots) · [Review the evidence](evidence.md) · [Compare the test results](test-results.csv)
 
 ## The test path
 
@@ -29,6 +29,8 @@ I used three isolated VMware virtual machines. The gateway ran iptables and Suri
 | Inline IPS | Ordinary HTTP request | HTTP 302 | The request reached the server |
 
 The control request mattered because I had already seen an unrelated timeout during setup. The drop record and a working control request together supported the conclusion that the rule blocked the intended traffic.
+
+![Suricata logs a drop for signature 1000002 on TCP port 80](screenshots/07-drop.png)
 
 ## What I learned
 
